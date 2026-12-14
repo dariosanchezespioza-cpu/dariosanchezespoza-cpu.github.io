@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Un pequeño mundo hecho para ti ♡</title>
+<meta name="claude:search" content="Página web kawaii y romántica estilo scrapbook dedicada a una chica especial. Tiene portada con ilustración, tablero tipo Pinterest con sus gustos, galería de fotos con marcos, detalles interactivos y un sobre animado que abre una carta de amor. Colores rosa pastel y azul cielo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ============ COLORES (cámbialos aquí) ============ */
+:root{
+  --rosa:#ffc8dd; --rosa2:#ffe3ee; --rosa3:#ff8fb8;
+  --cielo:#bde0fe; --cielo2:#e2f1ff; --azul:#7bb6f0;
+  --blanco:#fffdfd; --tinta:#6b4a63;
+  --sombra:0 6px 18px rgba(255,143,184,.35);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Quicksand',system-ui,sans-serif;color:var(--tinta);overflow-x:hidden;
+  /* textura de papel + corazones pequeños */
+  background-color:var(--rosa2);
+  background-image:
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ctext x='8' y='22' font-size='14' opacity='.35'%3E♡%3C/text%3E%3Ctext x='38' y='50' font-size='10' opacity='.3'%3E✦%3C/text%3E%3C/svg%3E"),
+   radial-gradient(circle at 20% 10%,var(--cielo2),transparent 40%),
+   radial-gradient(circle at 85% 70%,var(--cielo2),transparent 45%);
+}
+h1,h2{font-family:'Pacifico',cursive;font-weight:400;margin:0}
+h2{font-size:clamp(1.8rem,5vw,2.6rem);color:var(--rosa3);text-align:center;text-shadow:2px 2px 0 #fff}
+section{padding:70px 18px 40px;max-width:1050px;margin:auto;position:relative}
+.sub{text-align:center;font-family:'Caveat',cursive;font-size:1.5rem;margin:4px 0 26px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:50;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px;
+  padding-top:calc(10px + env(safe-area-inset-top,0px));background:rgba(255,253,253,.85);backdrop-filter:blur(8px);border-radius:0 0 24px 24px;box-shadow:var(--sombra)}
+nav a{text-decoration:none;color:var(--tinta);font-weight:700;font-size:.9rem;padding:6px 14px;border-radius:99px;background:var(--rosa2);transition:.25s}
+nav a:hover{background:var(--rosa3);color:#fff;transform:translateY(-3px) rotate(-3deg)}
+
+/* PORTADA */
+#portada{text-align:center;padding-top:40px}
+.hero-card{background:var(--blanco);border:4px dashed var(--rosa);border-radius:40px;padding:26px 18px 34px;box-shadow:var(--sombra);position:relative}
+.hero-card h1{font-size:clamp(2rem,7vw,3.6rem);color:var(--rosa3);text-shadow:3px 3px 0 var(--cielo)}
+.chica{width:min(260px,70%);animation:flota 4s ease-in-out infinite}
+.btn{font-family:inherit;font-weight:700;font-size:1rem;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--rosa3),#ffa6c9);padding:12px 24px;border-radius:99px;box-shadow:0 5px 0 #e56c9c;transition:.15s;margin:6px}
+.btn:hover{transform:translateY(-3px) scale(1.05)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #e56c9c}
+.btn.azul{background:linear-gradient(135deg,var(--azul),#9ccbf7);box-shadow:0 5px 0 #5a96d0}
+
+/* STICKERS */
+.stk{position:absolute;font-size:2.2rem;cursor:grab;user-select:none;filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 4px 6px rgba(0,0,0,.15));animation:bambol 3.5s ease-in-out infinite;transition:transform .2s;z-index:2}
+.stk:hover{transform:scale(1.4) rotate(12deg)}
+@keyframes bambol{50%{transform:translateY(-10px) rotate(8deg)}}
+@keyframes flota{50%{transform:translateY(-12px)}}
+
+/* SU MUNDO (estilo Pinterest) */
+.pin{columns:3 220px;column-gap:16px}
+.card{break-inside:avoid;margin-bottom:16px;background:var(--blanco);border-radius:24px;padding:18px;text-align:center;box-shadow:var(--sombra);border:3px solid #fff;transition:.3s;position:relative}
+.card:nth-child(odd){transform:rotate(-1.6deg)}.card:nth-child(even){transform:rotate(1.6deg)}
+.card:hover{transform:rotate(0) scale(1.04);z-index:3}
+.card .e{font-size:3.2rem;display:block}
+.card b{font-family:'Caveat',cursive;font-size:1.5rem;display:block;color:var(--rosa3)}
+.card small{font-size:.85rem}
+.c1{background:linear-gradient(160deg,#fff,var(--rosa))}.c2{background:linear-gradient(160deg,#fff,var(--cielo))}
+.c3{background:#fff}.tall{padding-block:38px}
+.tape{position:absolute;top:-10px;left:50%;width:70px;height:20px;background:rgba(189,224,254,.8);transform:translateX(-50%) rotate(-4deg);border-radius:3px}
+.paleta{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.paleta i{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:.2s}.paleta i:hover{transform:scale(1.3)}
+
+/* GALERÍA */
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:22px;padding:10px}
+.foto{background:#fff;padding:10px 10px 38px;border-radius:6px;box-shadow:var(--sombra);position:relative;cursor:pointer;transition:.3s;aspect-ratio:4/5}
+.foto:nth-child(3n+1){transform:rotate(-3deg)}.foto:nth-child(3n+2){transform:rotate(2.5deg)}.foto:nth-child(3n){transform:rotate(-1deg)}
+.foto:hover{transform:rotate(0) scale(1.07);z-index:3}
+.foto .img{width:100%;height:100%;border-radius:4px;background:linear-gradient(135deg,var(--rosa),var(--cielo));display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.85rem;text-align:center;background-size:cover;background-position:center}
+.foto .img span{font-size:2rem}
+.foto em{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-family:'Caveat',cursive;font-size:1.3rem}
+.foto::before{content:"";position:absolute;top:-10px;left:50%;width:60px;height:18px;background:rgba(255,200,221,.85);transform:translateX(-50%) rotate(3deg)}
+
+/* DETALLES */
+.det{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:flex-start}
+.caja{background:var(--blanco);border-radius:28px;padding:20px;box-shadow:var(--sombra);border:3px dotted var(--cielo);flex:1 1 250px;text-align:center}
+.caja h3{font-family:'Caveat',cursive;font-size:1.7rem;margin:0 0 8px;color:var(--azul)}
+#msg{min-height:3em;font-family:'Caveat',cursive;font-size:1.5rem;color:var(--rosa3);margin-top:8px}
+.estrella{position:absolute;cursor:pointer;font-size:1.4rem;animation:brilla 2s infinite;z-index:4}
+@keyframes brilla{50%{opacity:.3;transform:scale(1.5) rotate(20deg)}}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:#fff;border:3px solid var(--rosa3);padding:12px 20px;border-radius:99px;box-shadow:var(--sombra);transition:.4s;z-index:99;font-weight:700;max-width:90vw;text-align:center}
+#toast.on{transform:translate(-50%,0)}
+
+/* CARTA / SOBRE */
+.sobre-wrap{display:flex;flex-direction:column;align-items:center;gap:20px}
+.sobre{width:min(320px,86vw);height:210px;position:relative;cursor:pointer;perspective:800px;animation:flota 3s ease-in-out infinite}
+.sobre.abierto{animation:none}
+.sobre .cuerpo{position:absolute;inset:0;background:linear-gradient(135deg,var(--rosa),#ffb3d0);border-radius:12px;box-shadow:var(--sombra)}
+.sobre .cuerpo::before,.sobre .cuerpo::after{content:"";position:absolute;bottom:0;width:50%;height:100%;background:rgba(255,255,255,.28)}
+.sobre .cuerpo::before{left:0;clip-path:polygon(0 0,100% 100%,0 100%)}
+.sobre .cuerpo::after{right:0;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.tapa{position:absolute;top:0;left:0;width:100%;height:55%;background:var(--rosa3);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s,z-index .8s;z-index:3;border-radius:12px 12px 0 0}
+.sobre.abierto .tapa{transform:rotateX(180deg);z-index:0}
+.sello{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);font-size:2.2rem;z-index:4;transition:.4s;animation:latido 1.2s infinite}
+.sobre.abierto .sello{opacity:0;animation:none}
+@keyframes latido{50%{transform:translate(-50%,-50%) scale(1.25)}}
+.carta{width:min(560px,94vw);background:#fffef9 repeating-linear-gradient(transparent 0 31px,var(--cielo) 31px 32px);border-radius:14px;padding:26px 24px;box-shadow:var(--sombra);border-left:8px double var(--rosa);
+  max-height:0;opacity:0;overflow:hidden;padding-block:0;transform:translateY(-30px) scale(.9);transition:all 1s ease}
+.carta.on{max-height:2200px;opacity:1;padding-block:26px;transform:none}
+.carta p{font-family:'Caveat',cursive;font-size:1.45rem;line-height:32px;margin:0 0 32px}
+.carta .firma{text-align:right;color:var(--rosa3);margin:0}
+
+footer{text-align:center;padding:40px 10px 60px;font-family:'Caveat',cursive;font-size:1.5rem}
+.fl{position:fixed;bottom:-30px;pointer-events:none;z-index:1;animation:sube linear forwards}
+@keyframes sube{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+.brillo{position:fixed;pointer-events:none;z-index:98;animation:pop .8s forwards}
+@keyframes pop{to{transform:translateY(-25px) scale(0);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#portada">Inicio</a><a href="#mundo">Su mundo</a><a href="#galeria">Galería</a><a href="#detalles">Detalles</a><a href="#carta">Carta ♡</a>
+</nav>
+
+<!-- ================= 1. PORTADA ================= -->
+<section id="portada">
+  <div class="hero-card">
+    <span class="stk" style="top:12px;left:10px">🎀</span>
+    <span class="stk" style="top:20px;right:14px;animation-delay:.5s">🧸</span>
+    <span class="stk" style="bottom:90px;left:6px;animation-delay:1s">🌸</span>
+    <span class="stk" style="bottom:100px;right:8px;animation-delay:1.5s">🐶</span>
+    <!-- Personaje: cabello café oscuro abundante y chino, ojos grandes, mejillas rosadas y diadema dorada.
+         Puedes cambiar los colores en los atributos fill (cabello #5a3a2e, diadema #f5c542) -->
+    <svg class="chica" viewBox="0 0 200 220" aria-label="Ilustración de ella">
+      <g fill="#5a3a2e">
+        <circle cx="100" cy="85" r="68"/><circle cx="42" cy="100" r="26"/><circle cx="158" cy="100" r="26"/>
+        <circle cx="30" cy="135" r="24"/><circle cx="170" cy="135" r="24"/><circle cx="55" cy="55" r="24"/>
+        <circle cx="145" cy="55" r="24"/><circle cx="100" cy="30" r="26"/><circle cx="46" cy="165" r="18"/><circle cx="154" cy="165" r="18"/>
+      </g>
+      <ellipse cx="100" cy="112" rx="52" ry="50" fill="#ffe2d1"/>
+      <path d="M52 78 Q100 22 148 78 Q100 58 52 78Z" fill="#5a3a2e"/>
+      <path d="M48 82 Q100 28 152 82" fill="none" stroke="#f5c542" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="148" cy="62" r="7" fill="#ff8fb8"/><circle cx="148" cy="62" r="3" fill="#fff"/>
+      <ellipse cx="79" cy="108" rx="11" ry="14" fill="#3b2330"/><ellipse cx="121" cy="108" rx="11" ry="14" fill="#3b2330"/>
+      <circle cx="82" cy="103" r="4.5" fill="#fff"/><circle cx="124" cy="103" r="4.5" fill="#fff"/>
+      <circle cx="76" cy="112" r="2" fill="#fff"/><circle cx="118" cy="112" r="2" fill="#fff"/>
+      <ellipse cx="64" cy="128" rx="10" ry="6" fill="#ff9fc0" opacity=".8"/><ellipse cx="136" cy="128" rx="10" ry="6" fill="#ff9fc0" opacity=".8"/>
+      <path d="M90 130 Q100 141 110 130" fill="none" stroke="#c4577f" stroke-width="3" stroke-linecap="round"/>
+      <path d="M72 196 Q100 176 128 196 L136 220 H64Z" fill="#bde0fe"/>
+    </svg>
+    <h1>Un pequeño mundo hecho para ti ♡</h1>
+    <p class="sub">desliza, toca y descubre todo lo que escondí aquí ✨</p>
+    <button class="btn" id="btnCorazones">Lluvia de corazones 💗</button>
+    <a href="#carta"><button class="btn azul">Ir a mi carta 💌</button></a>
+  </div>
+</section>
+
+<!-- ================= 2. SU MUNDO ================= -->
+<section id="mundo">
+  <h2>Su mundo</h2>
+  <p class="sub">todo lo que la hace ella ♡</p>
+  <!-- Edita emojis y textos de cada tarjeta -->
+  <div class="pin">
+    <div class="card c1 tall"><i class="tape"></i><span class="e">🐶🌙</span><b>Snoopy</b><small>siempre tumbado, soñando bonito</small></div>
+    <div class="card c2"><i class="tape"></i><span class="e">🍜🔥</span><b>Buldak</b><small>picante nivel “me lloran los ojos pero sigo”</small></div>
+    <div class="card"><i class="tape"></i><span class="e">🎨🖌️</span><b>Pintar</b><small>pinceles, acuarelas y mucho color</small></div>
+    <div class="card c2 tall"><i class="tape"></i><span class="e">💜🎤</span><b>BTS</b><small>borahae · 7 corazones</small></div>
+    <div class="card c1"><span class="e">🧸🎀</span><b>Peluches</b><small>abrazos que no hablan pero entienden</small></div>
+    <div class="card"><i class="tape"></i><span class="e">🥢❤️🥟</span><b>Pucca</b><small>amor, fideos y mucho cariño</small></div>
+    <div class="card c2"><span class="e">🐝🎬</span><b>Yo antes de ti</b><small>medias de abejita y un “vive a lo grande”</small></div>
+    <div class="card c1 tall"><i class="tape"></i><span class="e">🌸🤍</span><b>Lirios</b><small>flores suaves y elegantes, como ella</small></div>
+    <div class="card"><span class="e">📓🍎</span><b>Death Note</b><small>misterio, manzanas y una libreta peligrosa</small></div>
+    <div class="card c2"><span class="e">🔑✨</span><b>Stickers y llaveros</b><small>colección oficial de cositas lindas</small></div>
+    <div class="card c3"><b>Sus colores</b><div class="paleta"><i style="background:var(--rosa)"></i><i style="background:var(--cielo)"></i><i style="background:#fff"></i><i style="background:var(--rosa3)"></i><i style="background:var(--azul)"></i></div><small>rosa y azul, siempre</small></div>
+  </div>
+</section>
+
+<!-- ================= 3. GALERÍA ================= -->
+<section id="galeria">
+  <h2>Galería de recuerdos</h2>
+  <p class="sub">toca un marco para poner una foto 📸</p>
+  <!-- Para fotos fijas: en el JS (const FOTOS) pon las rutas de tus imágenes, ej. "fotos/nosotros.jpg" -->
+  <div class="galeria" id="galeria-grid"></div>
+  <input type="file" id="archivo" accept="image/*" hidden>
+</section>
+
+<!-- ================= 4. DETALLES ================= -->
+<section id="detalles">
+  <h2>Detalles interactivos</h2>
+  <p class="sub">hay estrellitas escondidas por toda la página ⭐ ¿las encuentras?</p>
+  <div class="det">
+    <div class="caja">
+      <h3>Mensajito del día</h3>
+      <button class="btn" id="btnMsg">Toca aquí ✨</button>
+      <div id="msg">…</div>
+    </div>
+    <div class="caja">
+      <h3>Contador de abrazos</h3>
+      <div style="font-size:3rem" id="abrazo">🧸</div>
+      <button class="btn azul" id="btnAbrazo">Dar abrazo 🤗</button>
+      <div id="cuenta" style="font-family:Caveat;font-size:1.5rem">0 abrazos</div>
+    </div>
+    <div class="caja">
+      <h3>Stickers con vida</h3>
+      <div style="font-size:2.4rem;display:flex;justify-content:center;gap:10px;flex-wrap:wrap" id="juego">
+        <span class="stk" style="position:static">🐶</span><span class="stk" style="position:static;animation-delay:.4s">🎀</span><span class="stk" style="position:static;animation-delay:.8s">🌸</span><span class="stk" style="position:static;animation-delay:1.2s">🧸</span>
+      </div>
+      <small>pasa el cursor o tócalos</small>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. CARTA ================= -->
+<section id="carta">
+  <h2>Carta especial</h2>
+  <p class="sub">toca el sobre para abrirlo 💌</p>
+  <div class="sobre-wrap">
+    <div class="sobre" id="sobre" role="button" tabindex="0" aria-label="Abrir sobre">
+      <div class="cuerpo"></div><div class="tapa"></div><div class="sello">💗</div>
+    </div>
+    <!-- ======== TEXTO DE LA CARTA (edítalo aquí) ======== -->
+    <article class="carta" id="cartaTxt">
+      <p>Hola corazón,</p>
+      <p>No sé si se vea muy tonto o algo, pero quería hacer esto para ti, compartiendo todo lo que pienso de ti y de cómo me haces sentir. Cómo te has vuelto muy importante para mí, que después de tanto tiempo logré coincidir contigo, una persona maravillosa.</p>
+      <p>Me siento demasiado feliz cada que me llega una notificación; espero con ansias que sea un mensaje tuyo, y cuando lo es siempre trato de contestar al instante, porque adoro platicar contigo. Cada momento contigo quisiera que nunca se acabara, porque estar a tu lado me hace sentir en paz y con tranquilidad.</p>
+      <p>A veces me medio ondeo, pero estoy tratando de mejorar para llegar a tener algo lindo contigo, llegar a poder formar una relación contigo, porque me gustas demasiado, como no tienes idea.</p>
+      <p>Al igual me gustan tus ojos, tu pelo, tu sonrisa, esos hoyuelos que se te hacen al reírte; por eso siempre quiero hacerte reír con cualquier tontería. Me gustas totalmente como persona y quiero que llegues a formar parte de mi vida un largo tiempo.</p>
+      <p class="firma">Con todo mi cariño ♡</p>
+    </article>
+  </div>
+</section>
+
+<footer>hecho con muchísimo cariño, para ti 🌸💗</footer>
+<div id="toast"></div>
+
+<script>
+/* ===== Utilidades ===== */
+const $=s=>document.querySelector(s);
+const toast=(t)=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2800)};
+
+/* ===== Corazones flotantes (fondo continuo y botón) ===== */
+const ICONOS=['💗','💕','🌸','✨','💙','🎀','⭐'];
+function flotar(n=1){for(let i=0;i<n;i++){const s=document.createElement('span');s.className='fl';
+  s.textContent=ICONOS[Math.random()*ICONOS.length|0];s.style.left=Math.random()*100+'vw';
+  s.style.fontSize=(14+Math.random()*22)+'px';s.style.animationDuration=(5+Math.random()*5)+'s';
+  document.body.appendChild(s);setTimeout(()=>s.remove(),10500)}}
+setInterval(()=>flotar(1),1400);
+$('#btnCorazones').onclick=()=>{flotar(30);toast('Cada corazón es para ti 💗')};
+
+/* ===== Destellos que siguen el cursor / dedo ===== */
+let ult=0;
+addEventListener('pointermove',e=>{const n=Date.now();if(n-ult<90)return;ult=n;
+  const b=document.createElement('span');b.className='brillo';b.textContent='✦';
+  b.style.cssText+=`left:${e.clientX}px;top:${e.clientY}px;color:#ff8fb8;font-size:14px`;
+  document.body.appendChild(b);setTimeout(()=>b.remove(),800)});
+
+/* ===== Galería: toca un marco para poner una foto ===== */
+/* Si quieres fotos fijas, pon rutas aquí: ["fotos/1.jpg","fotos/2.jpg"] */
+const FOTOS=[];
+const PIES=['nuestro primer recuerdo','tu sonrisa','un día bonito','momentos contigo','mi favorita','lo que viene ♡'];
+const grid=$('#galeria-grid'),inp=$('#archivo');let actual=null;
+PIES.forEach((p,i)=>{const f=document.createElement('div');f.className='foto';
+  f.innerHTML=`<div class="img"><span>📷</span>toca para<br>añadir foto</div><em>${p}</em>`;
+  if(FOTOS[i]){const im=f.querySelector('.img');im.style.backgroundImage=`url(${FOTOS[i]})`;im.innerHTML=''}
+  f.onclick=()=>{actual=f;inp.click()};grid.appendChild(f)});
+inp.onchange=()=>{const file=inp.files[0];if(!file||!actual)return;
+  const r=new FileReader();r.onload=()=>{const im=actual.querySelector('.img');im.style.backgroundImage=`url(${r.result})`;im.innerHTML='';toast('¡Qué foto tan linda! 📸')};
+  r.readAsDataURL(file);inp.value=''};
+
+/* ===== Detalles interactivos ===== */
+const MENSAJES=['Tu sonrisa me arregla el día 😊','Eres mi notificación favorita 💌','Contigo todo se siente en paz 🕊️','Tus hoyuelos son mi debilidad 💗','Gracias por existir, de verdad ✨','Quiero hacerte reír siempre 🌸'];
+$('#btnMsg').onclick=()=>{$('#msg').textContent=MENSAJES[Math.random()*MENSAJES.length|0]};
+let ab=0;$('#btnAbrazo').onclick=()=>{ab++;$('#cuenta').textContent=ab+(ab==1?' abrazo':' abrazos');
+  $('#abrazo').textContent=['🧸','🐻','💞','🤗'][ab%4];flotar(5);if(ab==10)toast('¡10 abrazos! Ya soy muy feliz 🥹')};
+
+/* Estrellas escondidas (cada una guarda un mensajito secreto) */
+const SECRETOS=['Psst… eres muy valiente ⭐','Me encanta tu pelo chino 🌀','Hoy también pensé en ti 💭','Eres mi persona favorita 💙','Secreto: me pongo nervioso al verte 🙈'];
+SECRETOS.forEach((t,i)=>{const s=document.createElement('span');s.className='estrella';s.textContent='⭐';
+  const sec=['#mundo','#galeria','#detalles','#carta','#mundo'][i];
+  s.style.left=(8+Math.random()*84)+'%';s.style.top=(8+Math.random()*30)+'%';s.style.animationDelay=i*.4+'s';
+  s.onclick=()=>{toast(t);s.remove();flotar(4)};document.querySelector(sec).appendChild(s)});
+
+/* Stickers arrastrables (los de la portada) */
+document.querySelectorAll('.hero-card .stk').forEach(el=>{let d=0,ox=0,oy=0;
+  el.addEventListener('pointerdown',e=>{d=1;ox=e.clientX-el.offsetLeft;oy=e.clientY-el.offsetTop;el.setPointerCapture(e.pointerId);el.style.animation='none'});
+  el.addEventListener('pointermove',e=>{if(!d)return;el.style.left=(e.clientX-ox)+'px';el.style.top=(e.clientY-oy)+'px';el.style.right=el.style.bottom='auto'});
+  el.addEventListener('pointerup',()=>d=0)});
+document.querySelectorAll('.stk').forEach(el=>el.addEventListener('click',()=>flotar(2)));
+
+/* ===== Sobre ===== */
+const sobre=$('#sobre'),carta=$('#cartaTxt');
+function toggle(){const a=sobre.classList.toggle('abierto');carta.classList.toggle('on',a);
+  if(a){flotar(20);setTimeout(()=>carta.scrollIntoView({behavior:'smooth',block:'center'}),500)}}
+sobre.onclick=toggle;sobre.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}};
+</script>
+</body>
+</html>
